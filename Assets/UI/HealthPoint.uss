@@ -1,0 +1,6 @@
+.healthPoint {
+    background-image: resource("Images/HealthPoint");
+    height: 50px;
+    margin-right: 10px;
+    width: 50px;
+}
