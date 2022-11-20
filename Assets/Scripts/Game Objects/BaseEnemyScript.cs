@@ -17,7 +17,7 @@ public class BaseEnemyScript : MonoBehaviour
     public int vision = 15;
 
     //instantiate
-    public AudioClip expl;
+    //public AudioClip expl;
     //public GameObject explosionPrototype;
 
     void Start()
