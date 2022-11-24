@@ -20,6 +20,16 @@ public class Player_Movement : MonoBehaviour
     private bool player_isDashing = false;
     private bool player_canDash = true;
     private Vector2 player_dashDir;
+    private bool isWalkingLeft;
+    private bool isWalkingRight;
+    private SpriteRenderer spriteRenderer;
+    private SpriteRenderer spriteRenderer1;
+
+    private void Awake()
+    {
+        spriteRenderer1 = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
     // Start is called before the first frame update
     void Start()
     {
@@ -42,10 +52,17 @@ public class Player_Movement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        //player_RigidBody.MovePosition(player_RigidBody.position + moveVector * player_speed * Time.fixedDeltaTime);
+        if (isWalkingLeft)
+        {
+            WalkLeft();
+        }
+        if (isWalkingRight)
+        {
+            WalkRight();
+        }
     }
 
-    private IEnumerator StopDashing() 
+    private IEnumerator StopDashing()
     {
         yield return new WaitForSeconds(player_dashDuration);
         player_trailRenderer.emitting = false;
@@ -60,11 +77,15 @@ public class Player_Movement : MonoBehaviour
         }
     }
 
+    public void StartStopWalkLeft()
+    {
+        isWalkingLeft = !isWalkingLeft;
+    }
 
     public void WalkLeft() 
     {
         player_RigidBody.velocity = new Vector2(-1 * player_speed, player_RigidBody.velocity.y);
-        GetComponent<SpriteRenderer>().flipX = true;
+        spriteRenderer.flipX = true;
         //Move the weapon Hitbox around with the player
         if (player_facingDirection == 1) {
             attackPoint.transform.position -= new Vector3(1, 0, 0);
@@ -73,10 +94,15 @@ public class Player_Movement : MonoBehaviour
 
     }
 
+    public void StartStopWalkRight()
+    {
+        isWalkingRight = !isWalkingRight;
+    }
+    
     public void WalkRight() 
     {
         player_RigidBody.velocity = new Vector2(player_speed, player_RigidBody.velocity.y);
-        GetComponent<SpriteRenderer>().flipX = false;
+        spriteRenderer1.flipX = false;
         //Move the weapon Hitbox around with the player
         if (player_facingDirection == -1)
         {
