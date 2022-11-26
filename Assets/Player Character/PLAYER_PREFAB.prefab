@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9decdee9e1c84b84d86712daecd2a22f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player_speed: 2.96
+  player_speed: 5
   player_jumpForce: 10
   player_dashForce: 10
   attackPoint: {fileID: 7126674569946041247}
