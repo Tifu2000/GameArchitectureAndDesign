@@ -3,29 +3,42 @@ using UnityEngine;
 internal class InputHandler : MonoBehaviour
 {
 
-    private void OnMoveLeft()
+    [SerializeField] private Player_Attack playerAttack;
+    [SerializeField] private Player_Movement playerMovement;
+
+    private void OnMoveLeftStart()
     {
-        Debug.Log("Left");
+        playerMovement.StartStopWalkLeft();
     }
 
-    private void OnMoveRight()
+    private void OnMoveLeftStop()
     {
-        Debug.Log("Right");
+        playerMovement.StartStopWalkLeft();
+    }
+
+    private void OnMoveRightStart()
+    {
+        playerMovement.StartStopWalkRight();
+    }
+
+    private void OnMoveRightStop()
+    {
+        playerMovement.StartStopWalkRight();
     }
 
     private void OnJump()
     {
-        Debug.Log("Jump");
+        playerMovement.Jumping();
     }
 
     private void OnDash()
     {
-        Debug.Log("Dash");
+        playerMovement.Dash();
     }
 
     private void OnAttackMelee()
     {
-        Debug.Log("Melee");
+        playerAttack.Scimitar_Attack();
     }
 
     private void OnAttackRange()
