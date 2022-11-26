@@ -8,6 +8,7 @@ public class BaseEnemyScript : MonoBehaviour
     private int hp;
     private Rigidbody2D rb;
     private GameObject player;
+    private Vector2 movement;
 
     //stats
     public float speed = 4f;
@@ -38,9 +39,14 @@ public class BaseEnemyScript : MonoBehaviour
             hp = health;
         }
 
-        Vector3 playerPosition = player.transform.position;
-        Quaternion playerRotation = Quaternion.LookRotation(playerPosition - transform.position);
-        transform.rotation = Quaternion.Slerp(transform.rotation, playerRotation, rotationSpeed * Time.deltaTime);
+        Vector2 playerPosition = player.transform.position;
+        //Quaternion playerRotation = Quaternion.LookRotation(playerPosition - transform.position);
+        //transform.rotation = Quaternion.Slerp(transform.rotation, playerRotation, rotationSpeed * Time.deltaTime);
+        Vector3 direction = player.transform.position - transform.position;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        rb.rotation = angle;
+        direction.Normalize();
+        movement = direction;
     }
 
     public void takeDamage(int damage)
@@ -51,7 +57,7 @@ public class BaseEnemyScript : MonoBehaviour
     {
         if (inRange(vision))
         {
-            Vector3 pos = Vector3.MoveTowards(transform.position, player.transform.position, speed * Time.fixedDeltaTime);
+            Vector2 pos = Vector2.MoveTowards(transform.position, player.transform.position, speed * Time.fixedDeltaTime);
             rb.MovePosition(pos);
             transform.LookAt(player.transform);
         }
@@ -59,7 +65,7 @@ public class BaseEnemyScript : MonoBehaviour
 
     private bool inRange(int sight)
     {
-        Vector3 playPos = player.transform.position;
+        Vector2 playPos = player.transform.position;
         if (Mathf.Abs(rb.position.x - playPos.x) < sight && Mathf.Abs(rb.position.y - playPos.y) < sight)
         {
             return true;
